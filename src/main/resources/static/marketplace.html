@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PickupMate · Material Match</title>
+  <link rel="stylesheet" href="/marketplace.css">
+  <script src="/marketplace.js" defer></script>
+</head>
+<body>
+  <header><div class="brand">PickupMate <span>2.0</span></div><a href="/">Original dispatch ↗</a></header>
+  <main>
+    <div class="eyebrow">CIRCULAR MARKETPLACE · CONCEPT DEMO</div>
+    <h1>Make leftovers<br>go further.</h1>
+    <p class="intro">Find the right quantity across local sellers, with delivery included. This demo uses synthetic stock, not real listings.</p>
+    <div class="layout">
+      <section class="panel">
+        <h2>What do you need?</h2>
+        <p>Start with an eight-tile repair in Anna Nagar. Confirm dimensions before matching.</p>
+        <form id="match">
+          <div class="fields">
+            <label>Material<select name="material"><option>Floor tiles</option><option>Wall tiles</option></select></label>
+            <label>Shade<select name="shade"><option>Grey</option><option>Dark grey</option></select></label>
+            <label>Width (mm)<input name="widthMm" type="number" min="1" placeholder="e.g. 300"></label>
+            <label>Height (mm)<input name="heightMm" type="number" min="1" placeholder="e.g. 300"></label>
+            <label>Quantity<input name="quantity" type="number" min="1" max="200" value="8" required></label>
+            <label>Budget incl. delivery (₹)<input name="budget" type="number" min="0" max="10000000" step="0.01" value="550" required></label>
+            <label>Locality<input name="locality" value="Anna Nagar" required></label>
+            <label>Maximum sellers<input name="maxSellers" type="number" min="1" max="5" value="2" required></label>
+          </div>
+          <label>Inventory scenario<select name="scenario">
+            <option value="NORMAL">Normal stock</option>
+            <option value="SELLER_B_OUT_OF_STOCK">Shop B out of stock · split allowed</option>
+            <option value="SELLER_B_OUT_OF_STOCK_WHOLE_LOTS_ONLY">Shop B out of stock · whole lots only</option>
+          </select></label>
+          <button type="submit">Find my match</button>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <div class="eyebrow">DETERMINISTIC OPTIMIZATION</div>
+        <h2 id="result-title">Your match</h2>
+        <div id="result" aria-live="polite"><p>Enter your dimensions or submit to see what information is missing.</p></div>
+        <div class="small-note">Prices are calculated by Java, not an AI model. No purchase, reservation or real delivery occurs.</div>
+      </section>
+    </div>
+    <section class="inventory panel">
+      <h2>Sample inventory</h2>
+      <p>All tiles are 300 × 300 mm in Anna Nagar. The engine checks shade and dimensions before allocating stock.</p>
+      <table><thead><tr><th>Seller</th><th>Shade</th><th>Stock</th><th>Price/each</th><th>Delivery</th></tr></thead>
+        <tbody id="stock">
+          <tr><td>Seller A</td><td>Grey</td><td>5</td><td>₹60</td><td>₹10</td></tr>
+          <tr><td>Shop B</td><td>Grey</td><td id="b-stock">3</td><td>₹60</td><td>₹10</td></tr>
+          <tr><td>Seller C</td><td>Dark grey</td><td>8</td><td>₹38</td><td>₹16</td></tr>
+          <tr><td>Seller D</td><td>Grey</td><td>8</td><td>₹70</td><td>₹10</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

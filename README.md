@@ -1,5 +1,7 @@
 # PickupMate
 
+**Review branch:** [PickupMate 2.0 material matching slice](MARKETPLACE.md) adds a separate sample marketplace. The original dispatch demo below is unchanged.
+
 A dispatch desk for waste collection requests. An operator can filter by zone and status, assign the closest available driver within 5 km and see assignments from another browser tab.
 
 **Java 21 · Spring Boot · Spring Data JPA · REST · Server-sent events · PHP · MySQL**
