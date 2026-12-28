@@ -1,0 +1,41 @@
+* {box-sizing:border-box}
+body {margin:0; background:#f4f7f6; color:#16322c; font:16px/1.45 system-ui,sans-serif}
+header, main {padding:0 max(5vw, (100vw - 1050px)/2)}
+header {display:flex;align-items:center;justify-content:space-between;background:#103931;color:white;height:74px;font-size:21px;letter-spacing:-.7px}
+header span {display:inline-grid;place-content:center;background:#cbf587;color:#16322c;border-radius:10px;width:33px;height:33px;margin-right:6px}
+header small {color:#d6f7a9;font-size:13px;letter-spacing:0}
+main {margin:44px 0}
+.eyebrow {font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#417162}
+h1 {letter-spacing:-1.5px;margin:4px 0;font-size:clamp(30px,5vw,42px)}
+p {margin:0 0 28px;color:#506a63}
+section {background:white;border:1px solid #d9e2df;border-radius:16px;padding:0 26px;box-shadow:0 4px 12px #16493906}
+.toolbar {display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:20px 0;font-size:14px;color:#406058}
+#count {margin-left:auto}
+select,button {border-radius:8px;padding:10px 12px;font:600 14px system-ui;cursor:pointer}
+select {margin-left:6px;border:1px solid #cfdbd6;color:#183a32;background:white}
+article {display:grid;grid-template-columns:55px 1.4fr .75fr 1fr 125px;gap:16px;align-items:center;border-top:1px solid #dfe8e5;padding:21px 0}
+.ref,.driver,article small {font-size:14px;color:#516b64}
+article small {display:block;margin-top:3px}
+.badge {background:#fff3d6;color:#805309;border-radius:20px;width:fit-content;font-size:13px;font-weight:600;padding:5px 12px}
+.done .badge {color:#116443;background:#e1f5eb}
+button {background:#14604d;color:white;border:0}
+button:disabled {opacity:.65}
+button:hover {background:#103931}
+#notice {font-size:15px;color:#165c4a}
+#notice:empty {margin:0}
+@media(max-width:800px){
+  article {grid-template-columns:45px 1fr auto;gap:12px}
+  .driver {grid-column:2}
+  .toolbar {gap:10px} label {display:grid;gap:4px}
+  select {margin:0}
+  section {padding:0 14px}
+  button,select {padding:10px 7px;font-size:13px}
+  #count {margin-left:0}
+  main {margin-top:27px}
+}
+@media(max-width:450px){
+  article {grid-template-columns:1fr auto}
+  article .ref {grid-column:1/-1}
+  .driver {grid-column:1}
+  #count {display:none}
+}
